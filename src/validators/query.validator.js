@@ -1,7 +1,7 @@
-const { body } = require("express-validator");
-const mongoose = require("mongoose");
+import { body } from "express-validator";
+import mongoose from "mongoose";
 
-const { PRIORITY, STATUS } = require("../constants");
+import { PRIORITY, STATUS } from "../constants/index.js";
 
 /* Create Query Validation */
 const createQueryValidator = [
@@ -34,7 +34,6 @@ const createQueryValidator = [
     .optional({ nullable: true })
     .custom((value) => {
       if (!value) return true;
-
       return mongoose.Types.ObjectId.isValid(value);
     })
     .withMessage("Invalid assigned user ID."),
@@ -78,7 +77,6 @@ const updateQueryValidator = [
     .optional({ nullable: true })
     .custom((value) => {
       if (!value) return true;
-
       return mongoose.Types.ObjectId.isValid(value);
     })
     .withMessage("Invalid assigned user ID."),
@@ -89,7 +87,4 @@ const updateQueryValidator = [
     .withMessage("Attachments must be an array."),
 ];
 
-module.exports = {
-  createQueryValidator,
-  updateQueryValidator,
-};
+export { createQueryValidator, updateQueryValidator };

@@ -1,39 +1,43 @@
-const jwt = require('jsonwebtoken')
+import jwt from "jsonwebtoken";
 
-const { env } = require('../config')
-
-const { HTTP_STATUS, MESSAGE } = require('../constants')
-
-const { ApiError } = require('../utils')
+import { env } from "../config/index.js";
+import { HTTP_STATUS, MESSAGE } from "../constants/index.js";
+import { ApiError } from "../utils/index.js";
 
 const authMiddleware = (req, res, next) => {
   try {
-    const authHeader = req.headers.authorization
+    const authHeader = req.headers.authorization;
 
     if (!authHeader) {
-      throw new ApiError(HTTP_STATUS.UNAUTHORIZED, MESSAGE.UNAUTHORIZED)
+      throw new ApiError(
+        HTTP_STATUS.UNAUTHORIZED,
+        MESSAGE.UNAUTHORIZED
+      );
     }
 
-    const token = authHeader.startsWith('Bearer ')
-      ? authHeader.split(' ')[1]
-      : null
+    const token = authHeader.startsWith("Bearer ")
+      ? authHeader.split(" ")[1]
+      : null;
 
     if (!token) {
-      throw new ApiError(HTTP_STATUS.UNAUTHORIZED, MESSAGE.UNAUTHORIZED)
+      throw new ApiError(
+        HTTP_STATUS.UNAUTHORIZED,
+        MESSAGE.UNAUTHORIZED
+      );
     }
 
-    const decoded = jwt.verify(token, env.jwt.secret)
+    const decoded = jwt.verify(token, env.jwt.secret);
 
     req.user = {
       id: decoded.userId || decoded.id,
-      role: decoded.role
-    }
+      role: decoded.role,
+    };
 
-    next()
+    next();
   } catch (error) {
-    console.error(error)
-    next(error)
+    console.error(error);
+    next(error);
   }
-}
+};
 
-module.exports = authMiddleware
+export default authMiddleware;

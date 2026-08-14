@@ -1,20 +1,18 @@
-const express = require("express");
-
-const { queryController } = require("../controllers");
-
-const {
-  queryValidator: {
-    createQueryValidator,
-    updateQueryValidator,
-  },
-} = require("../validators");
-
-const {
-  authMiddleware,
-  validationMiddleware,
-} = require("../middlewares");
+import express from "express";
 
 const router = express.Router();
+
+import { queryController } from "../controllers/index.js";
+
+import {
+  createQueryValidator,
+  updateQueryValidator,
+} from "../validators/query.validator.js";
+
+import {
+  authMiddleware,
+  validationMiddleware,
+} from "../middlewares/index.js";
 
 /**
  * @swagger
@@ -200,4 +198,4 @@ router.delete(
   queryController.deleteQuery
 );
 
-module.exports = router;
+export default router;

@@ -1,6 +1,6 @@
-const ApiResponse = require("../utils/ApiResponse");
+import {ApiResponse} from "../utils/ApiResponse.js";
 
-const sendResponse = (
+export const sendResponse = (
   res,
   statusCode = 200,
   message = "Success",
@@ -9,8 +9,4 @@ const sendResponse = (
   return res.status(statusCode).json(
     new ApiResponse(true, message, data)
   );
-};
-
-module.exports = {
-  sendResponse,
 };

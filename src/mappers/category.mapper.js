@@ -1,16 +1,13 @@
-const { CategoryResponseDTO } = require("../dto/response");
+import { CategoryResponseDTO } from "../dto/response/index.js";
 
-const toCategoryResponse = (category) => {
+export const toCategoryResponse = (category) => {
   if (!category) return null;
 
   return CategoryResponseDTO(category);
 };
 
-const toCategoryListResponse = (categories = []) => {
-  return categories.map((category) => CategoryResponseDTO(category));
-};
-
-module.exports = {
-  toCategoryResponse,
-  toCategoryListResponse,
+export const toCategoryListResponse = (categories = []) => {
+  return categories.map((category) =>
+    CategoryResponseDTO(category)
+  );
 };

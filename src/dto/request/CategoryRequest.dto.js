@@ -1,4 +1,4 @@
-const CategoryDTO = (body) => {
+export const CategoryDTO = (body = {}) => {
   return {
     name: body.name?.trim(),
     description: body.description?.trim(),
@@ -6,5 +6,3 @@ const CategoryDTO = (body) => {
     isActive: body.isActive,
   };
 };
-
-module.exports = CategoryDTO;

@@ -1,8 +1,8 @@
-const env = require("./env");
+import env from "./env.js";
 
 const corsOptions = {
   origin: env.cors.origin,
   credentials: true,
 };
 
-module.exports = corsOptions;
+export default corsOptions;

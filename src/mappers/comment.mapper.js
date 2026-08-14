@@ -1,20 +1,15 @@
-const { CommentResponseDTO } = require("../dto/response");
+import { CommentResponseDTO } from "../dto/response/index.js";
 
 /* Single Comment Response */
-const toCommentResponse = (comment) => {
+export const toCommentResponse = (comment) => {
   if (!comment) return null;
 
   return CommentResponseDTO(comment);
 };
 
 /* Comment List Response */
-const toCommentListResponse = (comments = []) => {
+export const toCommentListResponse = (comments = []) => {
   return comments.map((comment) =>
     CommentResponseDTO(comment)
   );
-};
-
-module.exports = {
-  toCommentResponse,
-  toCommentListResponse,
 };

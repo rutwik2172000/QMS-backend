@@ -1,15 +1,13 @@
-const { HTTP_STATUS, MESSAGE } = require("../constants");
+import { HTTP_STATUS, MESSAGE } from "../constants/index.js";
+import { ApiError } from "../utils/index.js";
+import { categoryRepository } from "../repositories/index.js";
 
-const { ApiError } = require("../utils");
+import { categoryMapper } from "../mappers/index.js";
 
-const { categoryRepository } = require("../repositories");
-
-const {
-  categoryMapper: {
-    toCategoryResponse,
-    toCategoryListResponse,
-  },
-} = require("../mappers");
+const { 
+  toCategoryResponse, 
+  toCategoryListResponse 
+} = categoryMapper;
 
 /* Get All Categories */
 const getAllCategories = async () => {
@@ -51,13 +49,8 @@ const createCategory = async (categoryData) => {
 };
 
 /* Update Category */
-const updateCategory = async (
-  categoryId,
-  updateData
-) => {
-  const category = await categoryRepository.findById(
-    categoryId
-  );
+const updateCategory = async (categoryId, updateData) => {
+  const category = await categoryRepository.findById(categoryId);
 
   if (!category) {
     throw new ApiError(
@@ -68,8 +61,7 @@ const updateCategory = async (
 
   if (
     updateData.name &&
-    updateData.name.toLowerCase() !==
-      category.name.toLowerCase()
+    updateData.name.toLowerCase() !== category.name.toLowerCase()
   ) {
     const existingCategory =
       await categoryRepository.findByName(updateData.name);
@@ -82,20 +74,17 @@ const updateCategory = async (
     }
   }
 
-  const updatedCategory =
-    await categoryRepository.update(
-      categoryId,
-      updateData
-    );
+  const updatedCategory = await categoryRepository.update(
+    categoryId,
+    updateData
+  );
 
   return toCategoryResponse(updatedCategory);
 };
 
 /* Delete Category */
 const deleteCategory = async (categoryId) => {
-  const category = await categoryRepository.findById(
-    categoryId
-  );
+  const category = await categoryRepository.findById(categoryId);
 
   if (!category) {
     throw new ApiError(
@@ -106,10 +95,10 @@ const deleteCategory = async (categoryId) => {
 
   await categoryRepository.remove(categoryId);
 
-  return null;
+  return { success: true };
 };
 
-module.exports = {
+export default {
   getAllCategories,
   getCategoryById,
   createCategory,

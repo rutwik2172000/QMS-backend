@@ -1,4 +1,4 @@
-const UpdateQueryDTO = (body) => {
+export const UpdateQueryDTO = (body = {}) => {
   return {
     title: body.title?.trim(),
 
@@ -15,5 +15,3 @@ const UpdateQueryDTO = (body) => {
     attachments: body.attachments,
   };
 };
-
-module.exports = UpdateQueryDTO;

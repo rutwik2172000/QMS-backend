@@ -1,4 +1,4 @@
-const { body } = require("express-validator");
+import { body } from "express-validator";
 
 /* Create Category */
 const createCategoryValidator = [
@@ -26,9 +26,7 @@ const createCategoryValidator = [
     .withMessage("isActive must be true or false."),
 ];
 
-/**
- * Update Category
- */
+/* Update Category */
 const updateCategoryValidator = [
   body("name")
     .optional()
@@ -53,7 +51,4 @@ const updateCategoryValidator = [
     .withMessage("isActive must be true or false."),
 ];
 
-module.exports = {
-  createCategoryValidator,
-  updateCategoryValidator,
-};
+export { createCategoryValidator, updateCategoryValidator };

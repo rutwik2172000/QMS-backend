@@ -1,4 +1,4 @@
-const { body } = require("express-validator");
+import { body } from "express-validator";
 
 /* Create Comment */
 const createCommentValidator = [
@@ -7,9 +7,7 @@ const createCommentValidator = [
     .notEmpty()
     .withMessage("Comment is required.")
     .isLength({ min: 2, max: 1000 })
-    .withMessage(
-      "Comment must be between 2 and 1000 characters."
-    ),
+    .withMessage("Comment must be between 2 and 1000 characters."),
 ];
 
 /* Update Comment */
@@ -19,12 +17,7 @@ const updateCommentValidator = [
     .notEmpty()
     .withMessage("Comment is required.")
     .isLength({ min: 2, max: 1000 })
-    .withMessage(
-      "Comment must be between 2 and 1000 characters."
-    ),
+    .withMessage("Comment must be between 2 and 1000 characters."),
 ];
 
-module.exports = {
-  createCommentValidator,
-  updateCommentValidator,
-};
+export { createCommentValidator, updateCommentValidator };

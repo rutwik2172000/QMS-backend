@@ -1,12 +1,10 @@
-const express = require("express");
+import express from "express";
 
 const router = express.Router();
 
-const { dashboardController } = require("../controllers");
+import { dashboardController } from "../controllers/index.js";
 
-const {
-  authMiddleware,
-} = require("../middlewares");
+import { authMiddleware } from "../middlewares/index.js";
 
 /**
  * @swagger
@@ -142,4 +140,4 @@ router.get(
   dashboardController.getMonthlyTrends
 );
 
-module.exports = router;
+export default router;

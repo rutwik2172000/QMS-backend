@@ -1,22 +1,18 @@
-const express = require("express");
+import express from "express";
 
 const router = express.Router();
 
-const { userController } = require("../controllers");
+import { userController } from "../controllers/index.js";
 
-const {
-  userValidator: {
-    userValidator,
-  },
-} = require("../validators");
+import { userValidator } from "../validators/user.validator.js";
 
-const {
+import {
   authMiddleware,
   roleMiddleware,
   validationMiddleware,
-} = require("../middlewares");
+} from "../middlewares/index.js";
 
-const { ROLES } = require("../constants");
+import { ROLES } from "../constants/index.js";
 
 /**
  * @swagger
@@ -177,7 +173,6 @@ router.delete(
   roleMiddleware(ROLES.ADMIN),
   userController.deleteUser
 );
-
 /**
  * @swagger
  * /users/{id}/status:
@@ -215,7 +210,6 @@ router.patch(
   roleMiddleware(ROLES.ADMIN),
   userController.changeUserStatus
 );
-
 /**
  * @swagger
  * /users/{id}/role:
@@ -254,4 +248,4 @@ router.patch(
   userController.changeUserRole
 );
 
-module.exports = router;
+export default router;

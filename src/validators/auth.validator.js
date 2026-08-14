@@ -1,6 +1,5 @@
-const { body } = require("express-validator");
-
-const AUTH = require("../constants");
+import { body } from "express-validator";
+import {AUTH} from "../constants/index.js";
 
 const registerValidator = [
   body("firstName")
@@ -47,7 +46,4 @@ const loginValidator = [
     .withMessage("Password is required."),
 ];
 
-module.exports = {
-  registerValidator,
-  loginValidator,
-};
+export { registerValidator, loginValidator };

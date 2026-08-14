@@ -1,147 +1,138 @@
-const { HTTP_STATUS, MESSAGE } = require('../constants')
-
-const { ApiError } = require('../utils')
-
-const { ensureExists, throwIfExists, getPagination } = require('../helpers')
-
-const { userRepository } = require('../repositories')
+import { HTTP_STATUS, MESSAGE } from "../constants/index.js";
+import { ApiError } from "../utils/index.js";
+import { ensureExists, throwIfExists, getPagination, hashPassword } from "../helpers/index.js";
+import { userRepository } from "../repositories/index.js";
+import { userMapper } from "../mappers/index.js";
 
 const {
-  userMapper: { toUserResponse, toUserListResponse }
-} = require('../mappers')
+  toUserResponse,
+  toUserListResponse,
+} = userMapper;
 
-const { hashPassword } = require('../helpers')
-
-/**
- * Get All Users
- */
+/* Get All Users */
 const getAllUsers = async (queryParams = {}) => {
   const { page, limit, skip } = getPagination(
     queryParams.page,
     queryParams.limit
-  )
+  );
 
   const filter = {
-    isDeleted: false
-  }
+    isDeleted: false,
+  };
 
   const users = await userRepository.findAll(filter, {
     skip,
-    limit
-  })
+    limit,
+  });
 
-  const total = await userRepository.count(filter)
+  const total = await userRepository.count(filter);
 
   return {
     users: toUserListResponse(users),
-
     pagination: {
       page,
       limit,
       total,
       totalPages: limit > 0 ? Math.ceil(total / limit) : 1,
-    }
-  }
-}
+    },
+  };
+};
 
-/**
- * Get User By ID
- */
-const getUserById = async userId => {
-  const user = await userRepository.findById(userId)
+/* Get User By ID */
+const getUserById = async (userId) => {
+  const user = await userRepository.findById(userId);
 
-  ensureExists(user, MESSAGE.USER_NOT_FOUND)
+  ensureExists(user, MESSAGE.USER_NOT_FOUND);
 
-  return toUserResponse(user)
-}
+  return toUserResponse(user);
+};
 
-/**
- * Create User
- */
-const createUser = async userData => {
-  const existingUser = await userRepository.findByEmail(userData.email)
+/* Create User */
+const createUser = async (userData) => {
+  const existingUser = await userRepository.findByEmail(userData.email);
 
-  throwIfExists(existingUser, MESSAGE.EMAIL_ALREADY_EXISTS)
+  throwIfExists(existingUser, MESSAGE.EMAIL_ALREADY_EXISTS);
 
-  userData.password = await hashPassword(userData.password)
+  userData.password = await hashPassword(userData.password);
 
-  const user = await userRepository.create(userData)
+  const user = await userRepository.create(userData);
 
-  return toUserResponse(user)
-}
+  return toUserResponse(user);
+};
 
-/**
- * Update User
- */
+/* Update User */
 const updateUser = async (userId, updateData) => {
-  const user = await userRepository.findById(userId)
+  const user = await userRepository.findById(userId);
 
-  ensureExists(user, MESSAGE.USER_NOT_FOUND)
+  ensureExists(user, MESSAGE.USER_NOT_FOUND);
 
   if (updateData.email && updateData.email !== user.email) {
-    const existingUser = await userRepository.findByEmail(updateData.email)
+    const existingUser = await userRepository.findByEmail(updateData.email);
 
-    throwIfExists(existingUser, MESSAGE.EMAIL_ALREADY_EXISTS)
+    throwIfExists(existingUser, MESSAGE.EMAIL_ALREADY_EXISTS);
   }
 
   if (updateData.password) {
-    updateData.password = await hashPassword(updateData.password)
+    updateData.password = await hashPassword(updateData.password);
   }
 
-  const updatedUser = await userRepository.update(userId, updateData)
+  const updatedUser = await userRepository.update(userId, updateData);
 
-  return toUserResponse(updatedUser)
-}
+  return toUserResponse(updatedUser);
+};
 
-/**
- * Delete User (Soft Delete)
- */
-const deleteUser = async userId => {
-  const user = await userRepository.findById(userId)
+/* Delete User (Soft Delete) */
+const deleteUser = async (userId) => {
+  const user = await userRepository.findById(userId);
 
-  ensureExists(user, MESSAGE.USER_NOT_FOUND)
+  ensureExists(user, MESSAGE.USER_NOT_FOUND);
 
-  await userRepository.update(userId, {
-    isDeleted: true
-  })
-}
+  if (user.isDeleted) {
+    throw new ApiError(
+      HTTP_STATUS.BAD_REQUEST,
+      "User already deleted"
+    );
+  }
 
-/**
- * Change User Status
- */
+  const updatedUser = await userRepository.update(userId, {
+    isDeleted: true,
+  });
+
+  return updatedUser;
+};
+
+/* Change User Status */
 const changeUserStatus = async (userId, isActive) => {
-  const user = await userRepository.findById(userId)
+  const user = await userRepository.findById(userId);
 
-  ensureExists(user, MESSAGE.USER_NOT_FOUND)
+  ensureExists(user, MESSAGE.USER_NOT_FOUND);
 
   const updatedUser = await userRepository.update(userId, {
-    isActive
-  })
+    isActive,
+  });
 
-  return toUserResponse(updatedUser)
-}
+  return toUserResponse(updatedUser);
+};
 
-/**
- * Change User Role
- */
+/* Change User Role */
 const changeUserRole = async (userId, role) => {
-  const user = await userRepository.findById(userId)
+  const user = await userRepository.findById(userId);
 
-  ensureExists(user, MESSAGE.USER_NOT_FOUND)
+  ensureExists(user, MESSAGE.USER_NOT_FOUND);
 
   const updatedUser = await userRepository.update(userId, {
-    role
-  })
+    role,
+  });
 
-  return toUserResponse(updatedUser)
-}
+  return toUserResponse(updatedUser);
+};
 
-module.exports = {
+export default {
   getAllUsers,
   getUserById,
   createUser,
   updateUser,
   deleteUser,
   changeUserStatus,
-  changeUserRole
-}
+  changeUserRole,
+};

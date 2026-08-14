@@ -1,6 +1,5 @@
-const mongoose = require("mongoose");
-
-const { PRIORITY, STATUS } = require("../constants");
+import mongoose from "mongoose";
+import { PRIORITY, STATUS } from "../constants/index.js";
 
 const querySchema = new mongoose.Schema(
   {
@@ -8,7 +7,7 @@ const querySchema = new mongoose.Schema(
       type: String,
       required: true,
       unique: true,
-      index: true,
+      index: true, // 🚀 fast lookup
     },
 
     title: {
@@ -27,30 +26,35 @@ const querySchema = new mongoose.Schema(
       type: mongoose.Schema.Types.ObjectId,
       ref: "Category",
       required: true,
+      index: true,
     },
 
     priority: {
       type: String,
       enum: Object.values(PRIORITY),
       default: PRIORITY.MEDIUM,
+      index: true,
     },
 
     status: {
       type: String,
       enum: Object.values(STATUS),
       default: STATUS.OPEN,
+      index: true,
     },
 
     createdBy: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
       required: true,
+      index: true,
     },
 
     assignedTo: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
       default: null,
+      index: true,
     },
 
     attachments: [
@@ -65,4 +69,4 @@ const querySchema = new mongoose.Schema(
   }
 );
 
-module.exports = mongoose.model("Query", querySchema);
+export default mongoose.model("Query", querySchema);

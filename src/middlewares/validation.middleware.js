@@ -1,6 +1,5 @@
-const { validationResult } = require("express-validator");
-const HTTP_STATUS = require("../constants");
-const MESSAGE = require("../constants");
+import { validationResult } from "express-validator";
+import { HTTP_STATUS, MESSAGE } from "../constants/index.js";
 
 const validationMiddleware = (req, res, next) => {
   const errors = validationResult(req);
@@ -19,4 +18,4 @@ const validationMiddleware = (req, res, next) => {
   });
 };
 
-module.exports = validationMiddleware;
+export default validationMiddleware;

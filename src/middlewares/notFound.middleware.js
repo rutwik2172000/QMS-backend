@@ -1,10 +1,10 @@
-const HTTP_STATUS = require("../constants");
+import { HTTP_STATUS } from "../constants/index.js";
 
 const notFoundMiddleware = (req, res) => {
-  res.status(HTTP_STATUS.NOT_FOUND).json({
+  return res.status(HTTP_STATUS.NOT_FOUND).json({
     success: false,
     message: `Route '${req.originalUrl}' not found.`,
   });
 };
 
-module.exports = notFoundMiddleware;
+export default notFoundMiddleware;

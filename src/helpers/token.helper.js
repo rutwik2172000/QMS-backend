@@ -1,7 +1,7 @@
-const jwt = require("jsonwebtoken");
-const env = require("../config/env");
+import jwt from "jsonwebtoken";
+import { env } from "../config/index.js";
 
-const generateToken = (user) => {
+export const generateToken = (user) => {
   return jwt.sign(
     {
       userId: user._id,
@@ -12,8 +12,4 @@ const generateToken = (user) => {
       expiresIn: env.jwt.expiresIn,
     }
   );
-};
-
-module.exports = {
-  generateToken,
 };

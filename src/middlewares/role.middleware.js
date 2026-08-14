@@ -1,10 +1,9 @@
-const { HTTP_STATUS, MESSAGE } = require("../constants");
-
-const { ApiError } = require("../utils");
+import { HTTP_STATUS, MESSAGE } from "../constants/index.js";
+import { ApiError } from "../utils/index.js";
 
 const roleMiddleware = (...roles) => {
   return (req, res, next) => {
-    if (!roles.includes(req.user.role)) {
+    if (!roles.includes(req.user?.role)) {
       return next(
         new ApiError(
           HTTP_STATUS.FORBIDDEN,
@@ -17,4 +16,4 @@ const roleMiddleware = (...roles) => {
   };
 };
 
-module.exports = roleMiddleware;
+export default roleMiddleware;

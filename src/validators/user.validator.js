@@ -1,6 +1,5 @@
-const { body } = require("express-validator");
-
-const { ROLES } = require("../constants");
+import { body } from "express-validator";
+import { ROLES } from "../constants/index.js";
 
 const userValidator = [
   body("firstName")
@@ -21,9 +20,7 @@ const userValidator = [
   body("password")
     .optional()
     .isLength({ min: 8 })
-    .withMessage(
-      "Password must be at least 8 characters."
-    ),
+    .withMessage("Password must be at least 8 characters."),
 
   body("role")
     .optional()
@@ -33,11 +30,7 @@ const userValidator = [
   body("isActive")
     .optional()
     .isBoolean()
-    .withMessage(
-      "isActive must be true or false."
-    ),
+    .withMessage("isActive must be true or false."),
 ];
 
-module.exports = {
-  userValidator,
-};
+export { userValidator };

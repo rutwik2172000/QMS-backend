@@ -1,4 +1,4 @@
-const HTTP_STATUS = {
+export const HTTP_STATUS = Object.freeze({
   OK: 200,
   CREATED: 201,
   NO_CONTENT: 204,
@@ -11,6 +11,4 @@ const HTTP_STATUS = {
   UNPROCESSABLE_ENTITY: 422,
 
   INTERNAL_SERVER_ERROR: 500,
-};
-
-module.exports = HTTP_STATUS;
+});

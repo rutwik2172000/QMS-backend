@@ -1,16 +1,15 @@
-const HTTP_STATUS = require("../constants/httpStatus.constants");
-const MESSAGE = require("../constants/message.constants");
+import { HTTP_STATUS, MESSAGE } from "../constants/index.js";
 
-const asyncHandler = require("../utils/asyncHandler");
+import { asyncHandler, ApiError } from "../utils/index.js";
 
-const sendResponse = require("../helpers/response.helper");
+import { sendResponse } from "../helpers/index.js";
 
-const RegisterDTO = require("../dto/request/RegisterRequest.dto");
-const LoginDTO = require("../dto/request/LoginRequest.dto");
+import { RegisterDTO, LoginDTO } from "../dto/request/index.js";
 
-const authService = require("../services/auth.service");
+import { authService } from "../services/index.js";
 
-const register = asyncHandler(async (req, res) => {
+/* Register */
+export const register = asyncHandler(async (req, res) => {
   const registerData = RegisterDTO(req.body);
 
   const result = await authService.registerUser(registerData);
@@ -23,10 +22,18 @@ const register = asyncHandler(async (req, res) => {
   );
 });
 
-const login = asyncHandler(async (req, res) => {
+/* Login */
+export const login = asyncHandler(async (req, res) => {
   const loginData = LoginDTO(req.body);
 
   const result = await authService.loginUser(loginData);
+
+  if (!result) {
+    throw new ApiError(
+      HTTP_STATUS.UNAUTHORIZED,
+      MESSAGE.INVALID_CREDENTIALS || "Invalid credentials"
+    );
+  }
 
   return sendResponse(
     res,
@@ -36,8 +43,16 @@ const login = asyncHandler(async (req, res) => {
   );
 });
 
-const profile = asyncHandler(async (req, res) => {
+/* Profile */
+export const profile = asyncHandler(async (req, res) => {
   const user = await authService.getProfile(req.user.id);
+
+  if (!user) {
+    throw new ApiError(
+      HTTP_STATUS.NOT_FOUND,
+      MESSAGE.USER_NOT_FOUND || "User not found"
+    );
+  }
 
   return sendResponse(
     res,
@@ -46,9 +61,3 @@ const profile = asyncHandler(async (req, res) => {
     user
   );
 });
-
-module.exports = {
-  register,
-  login,
-  profile,
-};

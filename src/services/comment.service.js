@@ -1,29 +1,25 @@
-const { HTTP_STATUS, MESSAGE, ROLES } = require("../constants");
+import { HTTP_STATUS, MESSAGE, ROLES } from "../constants/index.js";
+import { ApiError } from "../utils/index.js";
 
-const { ApiError } = require("../utils");
-
-const {
+import {
   ensureExists,
   getPagination,
-} = require("../helpers");
+} from "../helpers/index.js";
 
-const {
+import {
   commentRepository,
   queryRepository,
-} = require("../repositories");
+} from "../repositories/index.js";
 
-const {
-  commentMapper: {
-    toCommentResponse,
-    toCommentListResponse,
-  },
-} = require("../mappers");
+import { commentMapper } from "../mappers/index.js";
+
+const { 
+  toCommentResponse, 
+  toCommentListResponse 
+} = commentMapper;
 
 /* Get Comments By Query */
-const getCommentsByQueryId = async (
-  queryId,
-  queryParams = {}
-) => {
+const getCommentsByQueryId = async (queryId, queryParams = {}) => {
   const query = await queryRepository.findById(queryId);
 
   ensureExists(query, MESSAGE.QUERY_NOT_FOUND);
@@ -33,24 +29,17 @@ const getCommentsByQueryId = async (
     queryParams.limit
   );
 
-  const comments =
-    await commentRepository.findByQueryId(
-      queryId,
-      {
-        skip,
-        limit,
-      }
-    );
+  const comments = await commentRepository.findByQueryId(queryId, {
+    skip,
+    limit,
+  });
 
-  const total =
-    await commentRepository.count({
-      query: queryId,
-    });
+  const total = await commentRepository.count({
+    query: queryId,
+  });
 
   return {
-    comments:
-      toCommentListResponse(comments),
-
+    comments: toCommentListResponse(comments),
     pagination: {
       page,
       limit,
@@ -61,49 +50,26 @@ const getCommentsByQueryId = async (
 };
 
 /* Create Comment */
-const createComment = async (
-  commentData
-) => {
-  const query =
-    await queryRepository.findById(
-      commentData.query
-    );
+const createComment = async (commentData) => {
+  const query = await queryRepository.findById(commentData.query);
 
-  ensureExists(
-    query,
-    MESSAGE.QUERY_NOT_FOUND
-  );
+  ensureExists(query, MESSAGE.QUERY_NOT_FOUND);
 
-  const comment =
-    await commentRepository.create(
-      commentData
-    );
+  const comment = await commentRepository.create(commentData);
 
   return toCommentResponse(comment);
 };
 
 /* Update Comment */
-const updateComment = async (
-  commentId,
-  updateData,
-  currentUser
-) => {
-  const comment =
-    await commentRepository.findById(
-      commentId
-    );
+const updateComment = async (commentId, updateData, currentUser) => {
+  const comment = await commentRepository.findById(commentId);
 
-  ensureExists(
-    comment,
-    MESSAGE.COMMENT_NOT_FOUND
-  );
+  ensureExists(comment, MESSAGE.COMMENT_NOT_FOUND);
 
   const isOwner =
-    comment.createdBy._id.toString() ===
-    currentUser.userId;
+    comment.createdBy.toString() === currentUser.id;
 
-  const isAdmin =
-    currentUser.role === ROLES.ADMIN;
+  const isAdmin = currentUser.role === ROLES.ADMIN;
 
   if (!isOwner && !isAdmin) {
     throw new ApiError(
@@ -114,38 +80,24 @@ const updateComment = async (
 
   updateData.isEdited = true;
 
-  const updatedComment =
-    await commentRepository.update(
-      commentId,
-      updateData
-    );
-
-  return toCommentResponse(
-    updatedComment
+  const updatedComment = await commentRepository.update(
+    commentId,
+    updateData
   );
+
+  return toCommentResponse(updatedComment);
 };
 
 /* Delete Comment */
-const deleteComment = async (
-  commentId,
-  currentUser
-) => {
-  const comment =
-    await commentRepository.findById(
-      commentId
-    );
+const deleteComment = async (commentId, currentUser) => {
+  const comment = await commentRepository.findById(commentId);
 
-  ensureExists(
-    comment,
-    MESSAGE.COMMENT_NOT_FOUND
-  );
+  ensureExists(comment, MESSAGE.COMMENT_NOT_FOUND);
 
   const isOwner =
-    comment.createdBy._id.toString() ===
-    currentUser.userId;
+    comment.createdBy.toString() === currentUser.id;
 
-  const isAdmin =
-    currentUser.role === ROLES.ADMIN;
+  const isAdmin = currentUser.role === ROLES.ADMIN;
 
   if (!isOwner && !isAdmin) {
     throw new ApiError(
@@ -154,12 +106,12 @@ const deleteComment = async (
     );
   }
 
-  await commentRepository.remove(
-    commentId
-  );
+  await commentRepository.remove(commentId);
+
+  return { success: true };
 };
 
-module.exports = {
+export default {
   getCommentsByQueryId,
   createComment,
   updateComment,

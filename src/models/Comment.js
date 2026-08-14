@@ -1,4 +1,4 @@
-const mongoose = require("mongoose");
+import mongoose from "mongoose";
 
 const commentSchema = new mongoose.Schema(
   {
@@ -20,6 +20,7 @@ const commentSchema = new mongoose.Schema(
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
       required: true,
+      index: true,
     },
 
     isEdited: {
@@ -33,7 +34,4 @@ const commentSchema = new mongoose.Schema(
   }
 );
 
-module.exports = mongoose.model(
-  "Comment",
-  commentSchema
-);
+export default mongoose.model("Comment", commentSchema);

@@ -1,19 +1,19 @@
-const { HTTP_STATUS, MESSAGE } = require("../constants");
+import { HTTP_STATUS, MESSAGE } from "../constants/index.js";
 
-const { asyncHandler } = require("../utils");
+import { asyncHandler, ApiError } from "../utils/index.js";
 
-const { sendResponse } = require("../helpers");
+import { sendResponse } from "../helpers/index.js";
 
-const {
+import {
   CreateQueryDTO,
   UpdateQueryDTO,
-} = require("../dto/request");
+} from "../dto/request/index.js";
 
-const { queryService } = require("../services");
+import { queryService } from "../services/index.js";
 
 /* Get All Queries */
-const getAllQueries = asyncHandler(async (req, res) => {
-  const queries = await queryService.getAllQueries();
+export const getAllQueries = asyncHandler(async (req, res) => {
+  const queries = await queryService.getAllQueries(req.query);
 
   return sendResponse(
     res,
@@ -24,10 +24,15 @@ const getAllQueries = asyncHandler(async (req, res) => {
 });
 
 /* Get Query By ID */
-const getQueryById = asyncHandler(async (req, res) => {
-  const query = await queryService.getQueryById(
-    req.params.id
-  );
+export const getQueryById = asyncHandler(async (req, res) => {
+  const query = await queryService.getQueryById(req.params.id);
+
+  if (!query) {
+    throw new ApiError(
+      HTTP_STATUS.NOT_FOUND,
+      MESSAGE.QUERY_NOT_FOUND || "Query not found"
+    );
+  }
 
   return sendResponse(
     res,
@@ -38,14 +43,13 @@ const getQueryById = asyncHandler(async (req, res) => {
 });
 
 /* Create Query */
-const createQuery = asyncHandler(async (req, res) => {
+export const createQuery = asyncHandler(async (req, res) => {
   const queryData = CreateQueryDTO(req.body);
 
-  queryData.createdBy = req.user.userId;
+  // attach logged-in user
+  queryData.createdBy = req.user.id;
 
-  const query = await queryService.createQuery(
-    queryData
-  );
+  const query = await queryService.createQuery(queryData);
 
   return sendResponse(
     res,
@@ -56,13 +60,20 @@ const createQuery = asyncHandler(async (req, res) => {
 });
 
 /* Update Query */
-const updateQuery = asyncHandler(async (req, res) => {
+export const updateQuery = asyncHandler(async (req, res) => {
   const queryData = UpdateQueryDTO(req.body);
 
   const query = await queryService.updateQuery(
     req.params.id,
     queryData
   );
+
+  if (!query) {
+    throw new ApiError(
+      HTTP_STATUS.NOT_FOUND,
+      MESSAGE.QUERY_NOT_FOUND || "Query not found"
+    );
+  }
 
   return sendResponse(
     res,
@@ -73,8 +84,15 @@ const updateQuery = asyncHandler(async (req, res) => {
 });
 
 /* Delete Query */
-const deleteQuery = asyncHandler(async (req, res) => {
-  await queryService.deleteQuery(req.params.id);
+export const deleteQuery = asyncHandler(async (req, res) => {
+  const deleted = await queryService.deleteQuery(req.params.id);
+
+  if (!deleted) {
+    throw new ApiError(
+      HTTP_STATUS.NOT_FOUND,
+      MESSAGE.QUERY_NOT_FOUND || "Query not found"
+    );
+  }
 
   return sendResponse(
     res,
@@ -83,11 +101,3 @@ const deleteQuery = asyncHandler(async (req, res) => {
     null
   );
 });
-
-module.exports = {
-  getAllQueries,
-  getQueryById,
-  createQuery,
-  updateQuery,
-  deleteQuery,
-};

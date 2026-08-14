@@ -1,8 +1,15 @@
-module.exports = {
-  authRoutes: require("./auth.routes"),
-  userRoutes: require("./user.routes"),
-  categoryRoutes: require("./category.routes"),
-  queryRoutes: require("./query.routes"),
-  commentRoutes: require("./comment.routes"),
-  dashboardRoutes: require("./dashboard.routes"),
+import authRoutes from "./auth.routes.js";
+import userRoutes from "./user.routes.js";
+import categoryRoutes from "./category.routes.js";
+import queryRoutes from "./query.routes.js";
+import commentRoutes from "./comment.routes.js";
+import dashboardRoutes from "./dashboard.routes.js";
+
+export {
+  authRoutes,
+  userRoutes,
+  categoryRoutes,
+  queryRoutes,
+  commentRoutes,
+  dashboardRoutes,
 };

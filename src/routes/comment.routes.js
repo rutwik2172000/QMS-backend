@@ -1,20 +1,18 @@
-const express = require("express");
+import express from "express";
 
 const router = express.Router();
 
-const { commentController } = require("../controllers");
+import { commentController } from "../controllers/index.js";
 
-const {
-  commentValidator: {
-    createCommentValidator,
-    updateCommentValidator,
-  },
-} = require("../validators");
+import {
+  createCommentValidator,
+  updateCommentValidator,
+} from "../validators/comment.validator.js";
 
-const {
+import {
   authMiddleware,
   validationMiddleware,
-} = require("../middlewares");
+} from "../middlewares/index.js";
 
 /**
  * @swagger
@@ -158,4 +156,4 @@ router.delete(
   commentController.deleteComment
 );
 
-module.exports = router;
+export default router;

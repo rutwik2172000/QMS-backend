@@ -1,23 +1,21 @@
-const express = require("express");
+import express from "express";
 
-const { categoryController } = require("../controllers");
+const router = express.Router();
 
-const {
-  categoryValidator: {
-    createCategoryValidator,
-    updateCategoryValidator,
-  },
-} = require("../validators");
+import { categoryController } from "../controllers/index.js";
 
-const {
+import {
+  createCategoryValidator,
+  updateCategoryValidator,
+} from "../validators/category.validator.js";
+
+import {
   authMiddleware,
   roleMiddleware,
   validationMiddleware,
-} = require("../middlewares");
+} from "../middlewares/index.js";
 
-const { ROLES } = require("../constants");
-
-const router = express.Router();
+import { ROLES } from "../constants/index.js";
 
 /**
  * @swagger
@@ -178,4 +176,4 @@ router.delete(
   categoryController.deleteCategory
 );
 
-module.exports = router;
+export default router;

@@ -1,23 +1,18 @@
-const CategoryResponseDTO = (category) => {
+export const CategoryResponseDTO = (category) => {
   if (!category) return null;
 
   return {
-    id: category._id || category.id,
+    id: category._id?.toString(),
 
     name: category.name,
-
     description: category.description,
 
     color: category.color,
-
     isActive: category.isActive,
 
     createdBy: category.createdBy,
 
     createdAt: category.createdAt,
-
     updatedAt: category.updatedAt,
   };
 };
-
-module.exports = CategoryResponseDTO;

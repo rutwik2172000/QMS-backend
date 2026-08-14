@@ -1,11 +1,10 @@
-module.exports = {
-  RegisterDTO: require("./RegisterRequest.dto"),
-  LoginDTO: require("./LoginRequest.dto"),
+export { RegisterDTO } from "./RegisterRequest.dto.js";
+export { LoginDTO } from "./LoginRequest.dto.js";
 
-  CategoryDTO: require("./CategoryRequest.dto"),
+export { CategoryDTO } from "./CategoryRequest.dto.js";
 
-  CreateQueryDTO: require("./CreateQuery.dto"),
-  UpdateQueryDTO: require("./UpdateQuery.dto"),
-  CommentDTO: require("./Comment.dto"),
-  UserDTO: require("./User.dto"),
-};
+export { CreateQueryDTO } from "./CreateQuery.dto.js";
+export { UpdateQueryDTO } from "./UpdateQuery.dto.js";
+
+export { CommentDTO } from "./Comment.dto.js";
+export { UserDTO } from "./User.dto.js";

@@ -1,15 +1,15 @@
-const { HTTP_STATUS, MESSAGE } = require("../constants");
+import { HTTP_STATUS, MESSAGE } from "../constants/index.js";
 
-const { asyncHandler } = require("../utils");
+import { asyncHandler, ApiError } from "../utils/index.js";
 
-const { sendResponse } = require("../helpers");
+import { sendResponse } from "../helpers/index.js";
 
-const { CommentDTO } = require("../dto/request");
+import { CommentDTO } from "../dto/request/index.js";
 
-const { commentService } = require("../services");
+import { commentService } from "../services/index.js";
 
 /* Get Comments By Query */
-const getCommentsByQueryId = asyncHandler(async (req, res) => {
+export const getCommentsByQueryId = asyncHandler(async (req, res) => {
   const result = await commentService.getCommentsByQueryId(
     req.params.queryId,
     req.query
@@ -24,11 +24,11 @@ const getCommentsByQueryId = asyncHandler(async (req, res) => {
 });
 
 /* Create Comment */
-const createComment = asyncHandler(async (req, res) => {
+export const createComment = asyncHandler(async (req, res) => {
   const commentData = CommentDTO(req.body);
 
   commentData.query = req.params.queryId;
-  commentData.createdBy = req.user.userId;
+  commentData.createdBy = req.user.id;
 
   const comment = await commentService.createComment(commentData);
 
@@ -41,7 +41,7 @@ const createComment = asyncHandler(async (req, res) => {
 });
 
 /* Update Comment */
-const updateComment = asyncHandler(async (req, res) => {
+export const updateComment = asyncHandler(async (req, res) => {
   const commentData = CommentDTO(req.body);
 
   const comment = await commentService.updateComment(
@@ -49,6 +49,13 @@ const updateComment = asyncHandler(async (req, res) => {
     commentData,
     req.user
   );
+
+  if (!comment) {
+    throw new ApiError(
+      HTTP_STATUS.NOT_FOUND,
+      MESSAGE.COMMENT_NOT_FOUND || "Comment not found"
+    );
+  }
 
   return sendResponse(
     res,
@@ -59,22 +66,23 @@ const updateComment = asyncHandler(async (req, res) => {
 });
 
 /* Delete Comment */
-const deleteComment = asyncHandler(async (req, res) => {
-  await commentService.deleteComment(
+export const deleteComment = asyncHandler(async (req, res) => {
+  const deleted = await commentService.deleteComment(
     req.params.commentId,
     req.user
   );
 
+  if (!deleted) {
+    throw new ApiError(
+      HTTP_STATUS.NOT_FOUND,
+      MESSAGE.COMMENT_NOT_FOUND || "Comment not found"
+    );
+  }
+
   return sendResponse(
     res,
     HTTP_STATUS.OK,
-    MESSAGE.COMMENT_DELETED
+    MESSAGE.COMMENT_DELETED,
+    null
   );
 });
-
-module.exports = {
-  getCommentsByQueryId,
-  createComment,
-  updateComment,
-  deleteComment,
-};

@@ -1,7 +1,7 @@
-const { User } = require("../models");
+import { User } from "../models/index.js";
 
 /* Get All Users */
-const findAll = async (filter = {}, options = {}) => {
+export const findAll = async (filter = {}, options = {}) => {
   const {
     sort = { createdAt: -1 },
     skip = 0,
@@ -16,13 +16,13 @@ const findAll = async (filter = {}, options = {}) => {
 };
 
 /* Get User By ID */
-const findById = async (userId) => {
+export const findById = async (userId) => {
   return await User.findById(userId)
     .select("-password");
 };
 
 /* Get User By Email */
-const findByEmail = async (
+export const findByEmail = async (
   email,
   includePassword = false
 ) => {
@@ -38,12 +38,12 @@ const findByEmail = async (
 };
 
 /* Create User */
-const create = async (userData) => {
+export const create = async (userData) => {
   return await User.create(userData);
 };
 
 /* Update User */
-const update = async (
+export const update = async (
   userId,
   updateData
 ) => {
@@ -58,21 +58,11 @@ const update = async (
 };
 
 /* Delete User */
-const remove = async (userId) => {
+export const remove = async (userId) => {
   return await User.findByIdAndDelete(userId);
 };
 
 /* Count Users */
-const count = async (filter = {}) => {
+export const count = async (filter = {}) => {
   return await User.countDocuments(filter);
-};
-
-module.exports = {
-  findAll,
-  findById,
-  findByEmail,
-  create,
-  update,
-  remove,
-  count,
 };

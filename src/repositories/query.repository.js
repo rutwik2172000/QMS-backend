@@ -1,7 +1,7 @@
-const { Query } = require("../models");
+import { Query } from "../models/index.js";
 
 /* Get All Queries */
-const findAll = async (filter = {}, options = {}) => {
+export const findAll = async (filter = {}, options = {}) => {
   const {
     sort = { createdAt: -1 },
     skip = 0,
@@ -18,7 +18,7 @@ const findAll = async (filter = {}, options = {}) => {
 };
 
 /* Get Query By ID */
-const findById = async (queryId) => {
+export const findById = async (queryId) => {
   return await Query.findById(queryId)
     .populate("category", "name color")
     .populate("createdBy", "firstName lastName email")
@@ -26,7 +26,7 @@ const findById = async (queryId) => {
 };
 
 /* Find By Ticket ID */
-const findByTicketId = async (ticketId) => {
+export const findByTicketId = async (ticketId) => {
   return await Query.findOne({ ticketId })
     .populate("category", "name color")
     .populate("createdBy", "firstName lastName email")
@@ -34,12 +34,12 @@ const findByTicketId = async (ticketId) => {
 };
 
 /* Create Query */
-const create = async (queryData) => {
+export const create = async (queryData) => {
   return await Query.create(queryData);
 };
 
 /* Update Query */
-const update = async (queryId, updateData) => {
+export const update = async (queryId, updateData) => {
   return await Query.findByIdAndUpdate(
     queryId,
     updateData,
@@ -54,21 +54,11 @@ const update = async (queryId, updateData) => {
 };
 
 /* Delete Query */
-const remove = async (queryId) => {
+export const remove = async (queryId) => {
   return await Query.findByIdAndDelete(queryId);
 };
 
 /* Count Queries */
-const count = async (filter = {}) => {
+export const count = async (filter = {}) => {
   return await Query.countDocuments(filter);
-};
-
-module.exports = {
-  findAll,
-  findById,
-  findByTicketId,
-  create,
-  update,
-  remove,
-  count,
 };

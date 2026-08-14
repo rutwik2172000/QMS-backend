@@ -1,15 +1,15 @@
-const { HTTP_STATUS, MESSAGE } = require("../constants");
+import { HTTP_STATUS, MESSAGE } from "../constants/index.js";
 
-const { asyncHandler } = require("../utils");
+import { asyncHandler, ApiError } from "../utils/index.js";
 
-const { sendResponse } = require("../helpers");
+import { sendResponse } from "../helpers/index.js";
 
-const { CategoryDTO } = require("../dto/request");
+import { CategoryDTO } from "../dto/request/index.js";
 
-const { categoryService } = require("../services");
+import { categoryService } from "../services/index.js";
 
 /* Get All Categories */
-const getAllCategories = asyncHandler(async (req, res) => {
+export const getAllCategories = asyncHandler(async (req, res) => {
   const categories = await categoryService.getAllCategories();
 
   return sendResponse(
@@ -21,10 +21,17 @@ const getAllCategories = asyncHandler(async (req, res) => {
 });
 
 /* Get Category By ID */
-const getCategoryById = asyncHandler(async (req, res) => {
+export const getCategoryById = asyncHandler(async (req, res) => {
   const category = await categoryService.getCategoryById(
     req.params.id
   );
+
+  if (!category) {
+    throw new ApiError(
+      HTTP_STATUS.NOT_FOUND,
+      MESSAGE.CATEGORY_NOT_FOUND || "Category not found"
+    );
+  }
 
   return sendResponse(
     res,
@@ -35,10 +42,11 @@ const getCategoryById = asyncHandler(async (req, res) => {
 });
 
 /* Create Category */
-const createCategory = asyncHandler(async (req, res) => {
+export const createCategory = asyncHandler(async (req, res) => {
   const categoryData = CategoryDTO(req.body);
 
-  categoryData.createdBy = req.user.userId;
+  // attach logged-in user
+  categoryData.createdBy = req.user.id;
 
   const category = await categoryService.createCategory(
     categoryData
@@ -53,13 +61,20 @@ const createCategory = asyncHandler(async (req, res) => {
 });
 
 /* Update Category */
-const updateCategory = asyncHandler(async (req, res) => {
+export const updateCategory = asyncHandler(async (req, res) => {
   const categoryData = CategoryDTO(req.body);
 
   const category = await categoryService.updateCategory(
     req.params.id,
     categoryData
   );
+
+  if (!category) {
+    throw new ApiError(
+      HTTP_STATUS.NOT_FOUND,
+      MESSAGE.CATEGORY_NOT_FOUND || "Category not found"
+    );
+  }
 
   return sendResponse(
     res,
@@ -70,8 +85,17 @@ const updateCategory = asyncHandler(async (req, res) => {
 });
 
 /* Delete Category */
-const deleteCategory = asyncHandler(async (req, res) => {
-  await categoryService.deleteCategory(req.params.id);
+export const deleteCategory = asyncHandler(async (req, res) => {
+  const deleted = await categoryService.deleteCategory(
+    req.params.id
+  );
+
+  if (!deleted) {
+    throw new ApiError(
+      HTTP_STATUS.NOT_FOUND,
+      MESSAGE.CATEGORY_NOT_FOUND || "Category not found"
+    );
+  }
 
   return sendResponse(
     res,
@@ -80,11 +104,3 @@ const deleteCategory = asyncHandler(async (req, res) => {
     null
   );
 });
-
-module.exports = {
-  getAllCategories,
-  getCategoryById,
-  createCategory,
-  updateCategory,
-  deleteCategory,
-};

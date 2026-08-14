@@ -1,28 +1,24 @@
-const express = require("express");
-const cors = require("cors");
-const cookieParser = require("cookie-parser");
-const morgan = require("morgan");
+import express from "express";
+import cors from "cors";
+import cookieParser from "cookie-parser";
+import morgan from "morgan";
 
-const { env, corsOptions } = require("./config");
+import { env, corsOptions } from "./config/index.js";
+import { swaggerUi, swaggerSpec } from "./docs/swagger.js";
 
-const {
-  swaggerUi,
-  swaggerSpec,
-} = require("./docs/swagger");
-
-const {
+import {
   authRoutes,
   userRoutes,
   categoryRoutes,
   queryRoutes,
   commentRoutes,
   dashboardRoutes,
-} = require("./routes");
+} from "./routes/index.js";
 
-const {
+import {
   notFoundMiddleware,
   errorMiddleware,
-} = require("./middlewares");
+} from "./middlewares/index.js";
 
 const app = express();
 
@@ -35,6 +31,7 @@ app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 app.use(morgan("dev"));
 
+/* Health Check */
 app.get("/", (req, res) => {
   res.status(200).json({
     success: true,
@@ -57,7 +54,8 @@ app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/categories", categoryRoutes);
 app.use("/api/queries", queryRoutes);
-app.use("/api/comments", commentRoutes);
+// app.use("/api/comments", commentRoutes);
+app.use("/api", commentRoutes);
 app.use("/api/dashboard", dashboardRoutes);
 
 /* 404 Middleware */
@@ -66,4 +64,4 @@ app.use(notFoundMiddleware);
 /* Global Error Middleware */
 app.use(errorMiddleware);
 
-module.exports = app;
+export default app;

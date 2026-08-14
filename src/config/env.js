@@ -1,11 +1,9 @@
-const dotenv = require("dotenv");
+import dotenv from "dotenv";
 
-// Load environment variables
 dotenv.config();
 
 const env = {
   nodeEnv: process.env.NODE_ENV || "development",
-
   port: Number(process.env.PORT) || 5000,
 
   app: {
@@ -31,4 +29,12 @@ const env = {
   },
 };
 
-module.exports = env;
+if (!env.database.uri) {
+  throw new Error("MONGODB_URI is required in .env");
+}
+
+if (!env.jwt.secret) {
+  throw new Error("JWT_SECRET is required in .env");
+}
+
+export default env;

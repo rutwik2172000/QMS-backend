@@ -1,20 +1,18 @@
-const express = require("express");
+import express from "express";
 
 const router = express.Router();
 
-const { authController } = require("../controllers");
+import { authController } from "../controllers/index.js";
 
-const {
-  authValidator: {
-    registerValidator,
-    loginValidator,
-  },
-} = require("../validators");
+import {
+  registerValidator,
+  loginValidator,
+} from "../validators/auth.validator.js";
 
-const {
+import {
   authMiddleware,
   validationMiddleware,
-} = require("../middlewares");
+} from "../middlewares/index.js";
 
 /**
  * @swagger
@@ -109,4 +107,4 @@ router.get(
   authController.profile
 );
 
-module.exports = router;
+export default router;

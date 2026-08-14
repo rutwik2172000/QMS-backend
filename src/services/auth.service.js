@@ -1,28 +1,19 @@
-const bcrypt = require("bcryptjs");
+import bcrypt from "bcryptjs";
 
-const {
-  HTTP_STATUS,
-  MESSAGE,
-} = require("../constants");
+import { HTTP_STATUS, MESSAGE } from "../constants/index.js";
+import { ApiError } from "../utils/index.js";
+import { authRepository } from "../repositories/index.js";
+import { generateToken } from "../helpers/index.js";
 
-const {
-  ApiError,
-} = require("../utils");
+import { userMapper } from "../mappers/index.js";
 
-const {
-  authRepository,
-} = require("../repositories");
+const { toUserResponse } = userMapper;
 
-const { generateToken } = require("../helpers");
-
-const {
-  userMapper: {
-    toUserResponse,
-  },
-} = require("../mappers");
-
+/* Register User */
 const registerUser = async (userData) => {
-  const existingUser = await authRepository.findUserByEmail(userData.email);
+  const existingUser = await authRepository.findUserByEmail(
+    userData.email
+  );
 
   if (existingUser) {
     throw new ApiError(
@@ -31,14 +22,17 @@ const registerUser = async (userData) => {
     );
   }
 
-  const hashedPassword = await bcrypt.hash(userData.password, 10);
+  const hashedPassword = await bcrypt.hash(
+    userData.password,
+    10
+  );
 
   const newUser = await authRepository.createUser({
     ...userData,
     password: hashedPassword,
   });
 
-const token = generateToken(newUser);
+  const token = generateToken(newUser);
 
   return {
     token,
@@ -46,6 +40,7 @@ const token = generateToken(newUser);
   };
 };
 
+/* Login User */
 const loginUser = async (loginData) => {
   const user = await authRepository.findUserByEmail(
     loginData.email,
@@ -73,7 +68,7 @@ const loginUser = async (loginData) => {
 
   await authRepository.updateLastLogin(user._id);
 
-const token = generateToken(user);
+  const token = generateToken(user);
 
   return {
     token,
@@ -81,6 +76,7 @@ const token = generateToken(user);
   };
 };
 
+/* Get Profile */
 const getProfile = async (userId) => {
   const user = await authRepository.findUserById(userId);
 
@@ -94,7 +90,7 @@ const getProfile = async (userId) => {
   return toUserResponse(user);
 };
 
-module.exports = {
+export default {
   registerUser,
   loginUser,
   getProfile,

@@ -1,6 +1,5 @@
-const mongoose = require("mongoose");
-
-const ROLES = require("../constants/role.constants");
+import mongoose from "mongoose";
+import {ROLES} from "../constants/role.constants.js";
 
 const userSchema = new mongoose.Schema(
   {
@@ -22,12 +21,13 @@ const userSchema = new mongoose.Schema(
       unique: true,
       lowercase: true,
       trim: true,
+      index: true, 
     },
 
     password: {
       type: String,
       required: true,
-      select: false,
+      select: false, // hidden by default
     },
 
     role: {
@@ -46,6 +46,12 @@ const userSchema = new mongoose.Schema(
       default: true,
     },
 
+    isDeleted: {
+      type: Boolean,
+      default: false,
+      index: true,
+    },
+
     lastLogin: {
       type: Date,
       default: null,
@@ -57,4 +63,4 @@ const userSchema = new mongoose.Schema(
   }
 );
 
-module.exports = mongoose.model("User", userSchema);
+export default mongoose.model("User", userSchema);

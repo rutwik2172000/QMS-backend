@@ -1,4 +1,4 @@
-const UserDTO = (body) => {
+export const UserDTO = (body = {}) => {
   return {
     firstName: body.firstName?.trim(),
 
@@ -15,5 +15,3 @@ const UserDTO = (body) => {
     isActive: body.isActive,
   };
 };
-
-module.exports = UserDTO;

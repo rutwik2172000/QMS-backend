@@ -1,7 +1,5 @@
-const PRIORITY = {
+export const PRIORITY = Object.freeze({
   LOW: "LOW",
   MEDIUM: "MEDIUM",
   HIGH: "HIGH",
-};
-
-module.exports = PRIORITY;
+});

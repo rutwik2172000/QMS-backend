@@ -1,4 +1,4 @@
-const logger = {
+export const logger = {
   info: (...message) => {
     console.log("[INFO]", ...message);
   },
@@ -15,5 +15,3 @@ const logger = {
     console.error("[ERROR]", ...message);
   },
 };
-
-module.exports = logger;

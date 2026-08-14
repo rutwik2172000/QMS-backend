@@ -1,13 +1,13 @@
-const { HTTP_STATUS, MESSAGE } = require("../constants");
+import { HTTP_STATUS, MESSAGE } from "../constants/index.js";
 
-const { asyncHandler } = require("../utils");
+import { asyncHandler } from "../utils/index.js";
 
-const { sendResponse } = require("../helpers");
+import { sendResponse } from "../helpers/index.js";
 
-const { dashboardService } = require("../services");
+import { dashboardService } from "../services/index.js";
 
 /* Dashboard Statistics */
-const getDashboardStats = asyncHandler(async (req, res) => {
+export const getDashboardStats = asyncHandler(async (req, res) => {
   const stats = await dashboardService.getDashboardStats();
 
   return sendResponse(
@@ -19,9 +19,8 @@ const getDashboardStats = asyncHandler(async (req, res) => {
 });
 
 /* Recent Queries */
-const getRecentQueries = asyncHandler(async (req, res) => {
-  const queries =
-    await dashboardService.getRecentQueries();
+export const getRecentQueries = asyncHandler(async (req, res) => {
+  const queries = await dashboardService.getRecentQueries();
 
   return sendResponse(
     res,
@@ -32,9 +31,8 @@ const getRecentQueries = asyncHandler(async (req, res) => {
 });
 
 /* Recent Comments */
-const getRecentComments = asyncHandler(async (req, res) => {
-  const comments =
-    await dashboardService.getRecentComments();
+export const getRecentComments = asyncHandler(async (req, res) => {
+  const comments = await dashboardService.getRecentComments();
 
   return sendResponse(
     res,
@@ -45,9 +43,8 @@ const getRecentComments = asyncHandler(async (req, res) => {
 });
 
 /* Query Status Summary */
-const getQueryStatus = asyncHandler(async (req, res) => {
-  const status =
-    await dashboardService.getQueryStatus();
+export const getQueryStatus = asyncHandler(async (req, res) => {
+  const status = await dashboardService.getQueryStatus();
 
   return sendResponse(
     res,
@@ -58,9 +55,8 @@ const getQueryStatus = asyncHandler(async (req, res) => {
 });
 
 /* Priority Summary */
-const getPrioritySummary = asyncHandler(async (req, res) => {
-  const priority =
-    await dashboardService.getPrioritySummary();
+export const getPrioritySummary = asyncHandler(async (req, res) => {
+  const priority = await dashboardService.getPrioritySummary();
 
   return sendResponse(
     res,
@@ -71,9 +67,8 @@ const getPrioritySummary = asyncHandler(async (req, res) => {
 });
 
 /* Monthly Trends */
-const getMonthlyTrends = asyncHandler(async (req, res) => {
-  const trends =
-    await dashboardService.getMonthlyTrends();
+export const getMonthlyTrends = asyncHandler(async (req, res) => {
+  const trends = await dashboardService.getMonthlyTrends();
 
   return sendResponse(
     res,
@@ -82,12 +77,3 @@ const getMonthlyTrends = asyncHandler(async (req, res) => {
     trends
   );
 });
-
-module.exports = {
-  getDashboardStats,
-  getRecentQueries,
-  getRecentComments,
-  getQueryStatus,
-  getPrioritySummary,
-  getMonthlyTrends,
-};

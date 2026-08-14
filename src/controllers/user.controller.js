@@ -1,15 +1,15 @@
-const { HTTP_STATUS, MESSAGE } = require("../constants");
+import { HTTP_STATUS, MESSAGE } from "../constants/index.js";
 
-const { asyncHandler } = require("../utils");
+import { asyncHandler, ApiError } from "../utils/index.js";
 
-const { sendResponse } = require("../helpers");
+import { sendResponse } from "../helpers/index.js";
 
-const { UserDTO } = require("../dto/request");
+import { UserDTO } from "../dto/request/index.js";
 
-const { userService } = require("../services");
+import { userService } from "../services/index.js";
 
 /* Get All Users */
-const getAllUsers = asyncHandler(async (req, res) => {
+export const getAllUsers = asyncHandler(async (req, res) => {
   const result = await userService.getAllUsers(req.query);
 
   return sendResponse(
@@ -21,10 +21,15 @@ const getAllUsers = asyncHandler(async (req, res) => {
 });
 
 /* Get User By ID */
-const getUserById = asyncHandler(async (req, res) => {
-  const user = await userService.getUserById(
-    req.params.id
-  );
+export const getUserById = asyncHandler(async (req, res) => {
+  const user = await userService.getUserById(req.params.id);
+
+  if (!user) {
+    throw new ApiError(
+      HTTP_STATUS.NOT_FOUND,
+      MESSAGE.USER_NOT_FOUND || "User not found"
+    );
+  }
 
   return sendResponse(
     res,
@@ -35,7 +40,7 @@ const getUserById = asyncHandler(async (req, res) => {
 });
 
 /* Create User */
-const createUser = asyncHandler(async (req, res) => {
+export const createUser = asyncHandler(async (req, res) => {
   const userData = UserDTO(req.body);
 
   const user = await userService.createUser(userData);
@@ -49,13 +54,20 @@ const createUser = asyncHandler(async (req, res) => {
 });
 
 /* Update User */
-const updateUser = asyncHandler(async (req, res) => {
+export const updateUser = asyncHandler(async (req, res) => {
   const userData = UserDTO(req.body);
 
   const user = await userService.updateUser(
     req.params.id,
     userData
   );
+
+  if (!user) {
+    throw new ApiError(
+      HTTP_STATUS.NOT_FOUND,
+      MESSAGE.USER_NOT_FOUND || "User not found"
+    );
+  }
 
   return sendResponse(
     res,
@@ -66,22 +78,37 @@ const updateUser = asyncHandler(async (req, res) => {
 });
 
 /* Delete User */
-const deleteUser = asyncHandler(async (req, res) => {
-  await userService.deleteUser(req.params.id);
+export const deleteUser = asyncHandler(async (req, res) => {
+  const deletedUser = await userService.deleteUser(req.params.id);
+
+  if (!deletedUser) {
+    throw new ApiError(
+      HTTP_STATUS.NOT_FOUND,
+      MESSAGE.USER_NOT_FOUND || "User not found"
+    );
+  }
 
   return sendResponse(
     res,
     HTTP_STATUS.OK,
-    MESSAGE.USER_DELETED
+    MESSAGE.USER_DELETED,
+    null
   );
 });
 
 /* Change User Status */
-const changeUserStatus = asyncHandler(async (req, res) => {
+export const changeUserStatus = asyncHandler(async (req, res) => {
   const user = await userService.changeUserStatus(
     req.params.id,
     req.body.isActive
   );
+
+  if (!user) {
+    throw new ApiError(
+      HTTP_STATUS.NOT_FOUND,
+      MESSAGE.USER_NOT_FOUND || "User not found"
+    );
+  }
 
   return sendResponse(
     res,
@@ -92,11 +119,18 @@ const changeUserStatus = asyncHandler(async (req, res) => {
 });
 
 /* Change User Role */
-const changeUserRole = asyncHandler(async (req, res) => {
+export const changeUserRole = asyncHandler(async (req, res) => {
   const user = await userService.changeUserRole(
     req.params.id,
     req.body.role
   );
+
+  if (!user) {
+    throw new ApiError(
+      HTTP_STATUS.NOT_FOUND,
+      MESSAGE.USER_NOT_FOUND || "User not found"
+    );
+  }
 
   return sendResponse(
     res,
@@ -105,13 +139,3 @@ const changeUserRole = asyncHandler(async (req, res) => {
     user
   );
 });
-
-module.exports = {
-  getAllUsers,
-  getUserById,
-  createUser,
-  updateUser,
-  deleteUser,
-  changeUserStatus,
-  changeUserRole,
-};

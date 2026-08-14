@@ -1,21 +1,21 @@
-// helpers/crud.helper.js
+import { ApiError } from "../utils/ApiError.js";
 
-const { ApiError } = require("../utils");
-const { HTTP_STATUS } = require("../constants");
-
-const ensureExists = (entity, message) => {
-  if (!entity) {
-    throw new ApiError(HTTP_STATUS.NOT_FOUND, message);
+export const ensureExists = (
+  document,
+  message = "Resource not found"
+) => {
+  if (!document) {
+    throw new ApiError(404, message);
   }
+
+  return document;
 };
 
-const throwIfExists = (entity, message) => {
-  if (entity) {
-    throw new ApiError(HTTP_STATUS.CONFLICT, message);
+export const throwIfExists = (
+  document,
+  message = "Resource already exists"
+) => {
+  if (document) {
+    throw new ApiError(409, message);
   }
-};
-
-module.exports = {
-  ensureExists,
-  throwIfExists,
 };
