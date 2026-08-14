@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+.env.local
+.env.development
+.env.production
+
+# Uploads folder (user uploaded files - agar runtime pe generate hoti hain)
+src/uploads/*
+!src/uploads/.gitkeep
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Editor/IDE files
+.vscode/
+.idea/
+*.swp
+
+# Build output (agar kabhi build karte ho)
+dist/
+build/
+
+# Package manager files (optional - agar lock file rakhna chahte ho to ye skip karo)
+# package-lock.json
