@@ -1,5 +1,7 @@
-import { HTTP_STATUS, MESSAGE } from "../constants/index.js";
-import { ApiError, generateTicketId } from "../utils/index.js";
+import { MESSAGE } from "../constants/index.js";
+
+import { generateTicketId } from "../utils/index.js";
+
 import {
   getPagination,
   buildQueryFilter,
@@ -20,7 +22,7 @@ const {
 } = queryMapper;
 
 /* Get All Queries */
-const getAllQueries = async (queryParams = {}) => {
+export const getAllQueries = async (queryParams = {}) => {
   const { page, limit, skip } = getPagination(
     queryParams.page,
     queryParams.limit
@@ -41,13 +43,13 @@ const getAllQueries = async (queryParams = {}) => {
       page,
       limit,
       total,
-      totalPages: limit > 0 ? Math.ceil(total / limit) : 1,
+      totalPages: Math.ceil(total / limit),
     },
   };
 };
 
 /* Get Query By ID */
-const getQueryById = async (queryId) => {
+export const getQueryById = async (queryId) => {
   const query = await queryRepository.findById(queryId);
 
   ensureExists(query, MESSAGE.QUERY_NOT_FOUND);
@@ -56,19 +58,25 @@ const getQueryById = async (queryId) => {
 };
 
 /* Create Query */
-const createQuery = async (queryData) => {
+export const createQuery = async (queryData) => {
   const category = await categoryRepository.findById(
     queryData.category
   );
 
-  ensureExists(category, MESSAGE.CATEGORY_NOT_FOUND);
+  ensureExists(
+    category,
+    MESSAGE.CATEGORY_NOT_FOUND
+  );
 
   if (queryData.assignedTo) {
     const assignedUser = await userRepository.findById(
       queryData.assignedTo
     );
 
-    ensureExists(assignedUser, MESSAGE.USER_NOT_FOUND);
+    ensureExists(
+      assignedUser,
+      MESSAGE.USER_NOT_FOUND
+    );
   }
 
   const query = await queryRepository.create({
@@ -80,17 +88,23 @@ const createQuery = async (queryData) => {
 };
 
 /* Update Query */
-const updateQuery = async (queryId, updateData) => {
+export const updateQuery = async (queryId, updateData) => {
   const query = await queryRepository.findById(queryId);
 
-  ensureExists(query, MESSAGE.QUERY_NOT_FOUND);
+  ensureExists(
+    query,
+    MESSAGE.QUERY_NOT_FOUND
+  );
 
   if (updateData.category) {
     const category = await categoryRepository.findById(
       updateData.category
     );
 
-    ensureExists(category, MESSAGE.CATEGORY_NOT_FOUND);
+    ensureExists(
+      category,
+      MESSAGE.CATEGORY_NOT_FOUND
+    );
   }
 
   if (updateData.assignedTo) {
@@ -98,7 +112,10 @@ const updateQuery = async (queryId, updateData) => {
       updateData.assignedTo
     );
 
-    ensureExists(assignedUser, MESSAGE.USER_NOT_FOUND);
+    ensureExists(
+      assignedUser,
+      MESSAGE.USER_NOT_FOUND
+    );
   }
 
   const updatedQuery = await queryRepository.update(
@@ -110,20 +127,15 @@ const updateQuery = async (queryId, updateData) => {
 };
 
 /* Delete Query */
-const deleteQuery = async (queryId) => {
+export const deleteQuery = async (queryId) => {
   const query = await queryRepository.findById(queryId);
 
-  ensureExists(query, MESSAGE.QUERY_NOT_FOUND);
+  ensureExists(
+    query,
+    MESSAGE.QUERY_NOT_FOUND
+  );
 
   await queryRepository.remove(queryId);
 
-  return { success: true };
-};
-
-export default {
-  getAllQueries,
-  getQueryById,
-  createQuery,
-  updateQuery,
-  deleteQuery,
+  return true;
 };

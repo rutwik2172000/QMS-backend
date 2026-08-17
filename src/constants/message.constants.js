@@ -12,9 +12,12 @@ export const MESSAGE = Object.freeze({
   FORBIDDEN: "Access denied.",
 
   // User
+  USER_CREATED: "User created successfully.",
   USER_NOT_FOUND: "User not found.",
   USER_UPDATED: "User updated successfully.",
   USER_DELETED: "User deleted successfully.",
+  USER_STATUS_UPDATED: "User status updated successfully.",
+  USER_ROLE_UPDATED: "User role updated successfully.",
   INVALID_USER: "Invalid user.",
 
   // Category
@@ -35,7 +38,7 @@ export const MESSAGE = Object.freeze({
   INVALID_QUERY: "Invalid query.",
 
   // Comment
-  COMMENT_ADDED: "Comment added successfully.",
+  COMMENT_CREATED: "Comment added successfully.",
   COMMENT_UPDATED: "Comment updated successfully.",
   COMMENT_DELETED: "Comment deleted successfully.",
   COMMENT_NOT_FOUND: "Comment not found.",

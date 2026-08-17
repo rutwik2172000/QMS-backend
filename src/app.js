@@ -22,6 +22,8 @@ import {
 
 const app = express();
 
+app.disable("x-powered-by");
+
 /* CORS */
 app.use(cors(corsOptions));
 

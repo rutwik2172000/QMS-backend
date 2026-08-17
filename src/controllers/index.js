@@ -1,15 +1,6 @@
-import * as authController from "./auth.controller.js";
-import * as userController from "./user.controller.js";
-import * as categoryController from "./category.controller.js";
-import * as queryController from "./query.controller.js";
-import * as commentController from "./comment.controller.js";
-import * as dashboardController from "./dashboard.controller.js";
-
-export {
-  authController,
-  userController,
-  categoryController,
-  queryController,
-  commentController,
-  dashboardController,
-};
+export * as authController from "./auth.controller.js";
+export * as userController from "./user.controller.js";
+export * as categoryController from "./category.controller.js";
+export * as queryController from "./query.controller.js";
+export * as commentController from "./comment.controller.js";
+export * as dashboardController from "./dashboard.controller.js";

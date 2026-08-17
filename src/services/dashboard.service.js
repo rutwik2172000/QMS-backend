@@ -9,41 +9,51 @@ const { toQueryListResponse } = queryMapper;
 const { toCommentListResponse } = commentMapper;
 
 /* Dashboard Statistics */
-const getDashboardStats = async () => {
-  return await dashboardRepository.getDashboardStats();
+export const getDashboardStats = async () => {
+  return dashboardRepository.getDashboardStats();
 };
 
 /* Recent Queries */
-const getRecentQueries = async () => {
+export const getRecentQueries = async () => {
   const queries = await dashboardRepository.getRecentQueries();
 
   return toQueryListResponse(queries);
 };
 
 /* Recent Comments */
-const getRecentComments = async () => {
+export const getRecentComments = async () => {
   const comments = await dashboardRepository.getRecentComments();
 
   return toCommentListResponse(comments);
 };
 
 /* Query Status Chart */
-const getQueryStatus = async () => {
-  return await dashboardRepository.getQueryStatus();
+export const getQueryStatus = async () => {
+  return dashboardRepository.getQueryStatus();
 };
 
 /* Priority Chart */
-const getPrioritySummary = async () => {
-  return await dashboardRepository.getPrioritySummary();
+export const getPrioritySummary = async () => {
+  return dashboardRepository.getPrioritySummary();
 };
 
 /* Monthly Trend Chart */
-const getMonthlyTrends = async () => {
+export const getMonthlyTrends = async () => {
   const trends = await dashboardRepository.getMonthlyTrends();
 
   const months = [
-    "Jan","Feb","Mar","Apr","May","Jun",
-    "Jul","Aug","Sep","Oct","Nov","Dec"
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec",
   ];
 
   return trends.map((item) => ({
@@ -51,13 +61,4 @@ const getMonthlyTrends = async () => {
     year: item._id.year,
     total: item.total,
   }));
-};
-
-export default {
-  getDashboardStats,
-  getRecentQueries,
-  getRecentComments,
-  getQueryStatus,
-  getPrioritySummary,
-  getMonthlyTrends,
 };

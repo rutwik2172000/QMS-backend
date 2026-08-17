@@ -1,11 +1,3 @@
-import env from "./env.js";
-import connectDB from "./db.js";
-import corsOptions from "./cors.js";
-import { upload } from "./multer.js";
-
-export {
-  env,
-  connectDB,
-  corsOptions,
-  upload,
-};
+export { default as env } from "./env.js";
+export { default as connectDB } from "./db.js";
+export { default as corsOptions } from "./cors.js";

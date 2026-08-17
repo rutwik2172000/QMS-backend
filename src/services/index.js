@@ -1,15 +1,6 @@
-import authService from "./auth.service.js";
-import userService from "./user.service.js";
-import categoryService from "./category.service.js";
-import queryService from "./query.service.js";
-import commentService from "./comment.service.js";
-import dashboardService from "./dashboard.service.js";
-
-export {
-  authService,
-  userService,
-  categoryService,
-  queryService,
-  commentService,
-  dashboardService,
-};
+export * as authService from "./auth.service.js";
+export * as userService from "./user.service.js";
+export * as categoryService from "./category.service.js";
+export * as queryService from "./query.service.js";
+export * as commentService from "./comment.service.js";
+export * as dashboardService from "./dashboard.service.js";

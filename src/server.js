@@ -1,20 +1,18 @@
 import app from "./app.js";
 import { env, connectDB } from "./config/index.js";
+import { logger } from "./utils/index.js";
 
-const startServer = async () => {
-  try {
-    await connectDB();
+try {
+  await connectDB();
 
-    app.listen(env.port, () => {
-      console.log(`${env.app.name} Started`);
-      console.log(`Environment : ${env.nodeEnv}`);
-      console.log(`Server      : http://localhost:${env.port}`);
-    });
-  } catch (error) {
-    console.error("Failed to start server");
-    console.error(error);
-    process.exit(1);
-  }
-};
+  app.listen(env.port, () => {
+    logger.success(`${env.app.name} Started`);
+    logger.info(`Environment : ${env.nodeEnv}`);
+    logger.info(`Server      : http://localhost:${env.port}`);
+  });
+} catch (error) {
+  logger.error("Failed to start server");
+  logger.error(error);
 
-startServer();
+  process.exit(1);
+}

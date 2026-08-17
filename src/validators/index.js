@@ -1,13 +1,5 @@
-import authValidator from "./auth.validator.js";
-import userValidator from "./user.validator.js";
-import categoryValidator from "./category.validator.js";
-import queryValidator from "./query.validator.js";
-import commentValidator from "./comment.validator.js";
-
-export {
-  authValidator,
-  userValidator,
-  categoryValidator,
-  queryValidator,
-  commentValidator,
-};
+export { default as authValidator } from "./auth.validator.js";
+export { default as userValidator } from "./user.validator.js";
+export { default as categoryValidator } from "./category.validator.js";
+export { default as queryValidator } from "./query.validator.js";
+export { default as commentValidator } from "./comment.validator.js";

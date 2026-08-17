@@ -1,5 +1,11 @@
 import { validationResult } from "express-validator";
-import { HTTP_STATUS, MESSAGE } from "../constants/index.js";
+
+import {
+  HTTP_STATUS,
+  MESSAGE,
+} from "../constants/index.js";
+
+import { sendResponse } from "../helpers/index.js";
 
 const validationMiddleware = (req, res, next) => {
   const errors = validationResult(req);
@@ -8,14 +14,15 @@ const validationMiddleware = (req, res, next) => {
     return next();
   }
 
-  return res.status(HTTP_STATUS.BAD_REQUEST).json({
-    success: false,
-    message: MESSAGE.VALIDATION_ERROR,
-    errors: errors.array().map((error) => ({
+  return sendResponse(
+    res,
+    HTTP_STATUS.BAD_REQUEST,
+    MESSAGE.VALIDATION_ERROR,
+    errors.array().map((error) => ({
       field: error.path,
       message: error.msg,
-    })),
-  });
+    }))
+  );
 };
 
 export default validationMiddleware;

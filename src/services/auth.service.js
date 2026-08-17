@@ -1,30 +1,36 @@
 import bcrypt from "bcryptjs";
 
 import { HTTP_STATUS, MESSAGE } from "../constants/index.js";
+
 import { ApiError } from "../utils/index.js";
+
 import { authRepository } from "../repositories/index.js";
-import { generateToken } from "../helpers/index.js";
+
+import {
+  generateToken,
+  hashPassword,
+} from "../helpers/index.js";
 
 import { userMapper } from "../mappers/index.js";
 
 const { toUserResponse } = userMapper;
 
 /* Register User */
-const registerUser = async (userData) => {
-  const existingUser = await authRepository.findUserByEmail(
-    userData.email
-  );
+export const registerUser = async (userData) => {
+  const existingUser =
+    await authRepository.findUserByEmail(
+      userData.email
+    );
 
   if (existingUser) {
     throw new ApiError(
       HTTP_STATUS.CONFLICT,
-      "Email already registered."
+      MESSAGE.EMAIL_ALREADY_EXISTS
     );
   }
 
-  const hashedPassword = await bcrypt.hash(
-    userData.password,
-    10
+  const hashedPassword = await hashPassword(
+    userData.password
   );
 
   const newUser = await authRepository.createUser({
@@ -41,11 +47,12 @@ const registerUser = async (userData) => {
 };
 
 /* Login User */
-const loginUser = async (loginData) => {
-  const user = await authRepository.findUserByEmail(
-    loginData.email,
-    true
-  );
+export const loginUser = async (loginData) => {
+  const user =
+    await authRepository.findUserByEmail(
+      loginData.email,
+      true
+    );
 
   if (!user) {
     throw new ApiError(
@@ -66,7 +73,9 @@ const loginUser = async (loginData) => {
     );
   }
 
-  await authRepository.updateLastLogin(user._id);
+  await authRepository.updateLastLogin(
+    user._id
+  );
 
   const token = generateToken(user);
 
@@ -77,8 +86,9 @@ const loginUser = async (loginData) => {
 };
 
 /* Get Profile */
-const getProfile = async (userId) => {
-  const user = await authRepository.findUserById(userId);
+export const getProfile = async (userId) => {
+  const user =
+    await authRepository.findUserById(userId);
 
   if (!user) {
     throw new ApiError(
@@ -88,10 +98,4 @@ const getProfile = async (userId) => {
   }
 
   return toUserResponse(user);
-};
-
-export default {
-  registerUser,
-  loginUser,
-  getProfile,
 };

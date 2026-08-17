@@ -1,15 +1,6 @@
-import * as authRepository from "./auth.repository.js";
-import * as userRepository from "./user.repository.js";
-import * as categoryRepository from "./category.repository.js";
-import * as queryRepository from "./query.repository.js";
-import * as commentRepository from "./comment.repository.js";
-import * as dashboardRepository from "./dashboard.repository.js";
-
-export {
-  authRepository,
-  userRepository,
-  categoryRepository,
-  queryRepository,
-  commentRepository,
-  dashboardRepository,
-};
+export * as authRepository from "./auth.repository.js";
+export * as userRepository from "./user.repository.js";
+export * as categoryRepository from "./category.repository.js";
+export * as queryRepository from "./query.repository.js";
+export * as commentRepository from "./comment.repository.js";
+export * as dashboardRepository from "./dashboard.repository.js";
